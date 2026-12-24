@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Для тети Ани</title>
+<meta name="claude:search" content="Интерактивная поздравительная открытка на русском языке. Нужно зажечь звезды в ночном небе, чтобы сложилось сердце, а потом задуть свечи на торте.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600&display=swap">
+<style>
+:root{--sky:#141a3c;--ink:#fff6e6;--gold:#ffd47a;--rose:#ff8fa3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#303a75,var(--sky) 65%,#0c1028);color:var(--ink);font:17px/1.55 Lora,Georgia,serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:Caveat,cursive;font-weight:600;line-height:1.1}
+h1{font-size:clamp(48px,13vw,88px);color:var(--gold)}
+h2{font-size:clamp(34px,9vw,52px);color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.btn{background:var(--gold);color:#2a1d05;font-weight:600;padding:13px 34px;border-radius:40px;margin-top:22px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.screen{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;animation:in .9s ease}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.big{font-size:90px;color:var(--gold);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18);text-shadow:0 0 40px var(--gold)}}
+</style>
+<main>
+<section class="screen" id="s1">
+  <div class="big" aria-hidden="true">✦</div>
+  <h1>Тетя Аня,</h1>
+  <p>для тебя сегодня зажглось особенное небо</p>
+  <button class="btn" id="open">Посмотреть</button>
+</section>
+
+<style>
+.sky{position:relative;width:min(94vw,500px,70vh);aspect-ratio:1;margin:8px 0}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#shape{fill:none;stroke:var(--rose);stroke-width:.7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3s ease}
+.done #shape{stroke-dashoffset:0}
+.star{position:absolute;transform:translate(-50%,-50%);width:76px;display:flex;flex-direction:column;align-items:center}
+.star i{font-style:normal;font-size:40px;line-height:1;color:#8d96c9;transition:.4s;animation:tw 2s ease-in-out infinite}
+.star span{font-size:15px}
+.star.lit i{color:var(--gold);text-shadow:0 0 22px var(--gold);animation:none}
+.star.me i{font-size:66px;color:var(--rose);text-shadow:0 0 30px var(--rose)}
+@keyframes tw{50%{transform:scale(1.25);color:var(--ink)}}
+#msg{min-height:5em;max-width:420px;font-style:italic}
+</style>
+<section class="screen" id="s2" hidden>
+  <h2>Твое созвездие</h2>
+  <p>Коснись каждой звезды</p>
+  <div class="sky" id="sky">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path id="shape" pathLength="1" d="M50 6L61.2 34.6L91.8 36.4L68.1 55.9L75.9 85.6L50 69L24.1 85.6L31.9 55.9L8.2 36.4L38.8 34.6Z"/></svg>
+    <div class="star me" style="left:50%;top:50%"><i>✦</i><span>Аня</span></div>
+    <button class="star" style="left:8.2%;top:36.4%" data-t="Желаю тебе крепкого здоровья, бодрости и много сил."><i>★</i><span>Здоровье</span></button>
+    <button class="star" style="left:91.8%;top:36.4%" data-t="Желаю тебе большого счастья и радости каждый день."><i>★</i><span>Счастье</span></button>
+    <button class="star" style="left:24.1%;top:85.6%" data-t="Желаю, чтобы тебя всегда окружали любовь, тепло и уют в доме."><i>★</i><span>Любовь</span></button>
+    <button class="star" style="left:75.9%;top:85.6%" data-t="Желаю удачи во всех делах и чтобы мечты сбывались."><i>★</i><span>Удача</span></button>
+  </div>
+  <p id="msg" aria-live="polite"></p>
+  <button class="btn" id="next" hidden>А теперь торт</button>
+</section>
+
+<style>
+.cake{position:relative;width:280px;height:230px;margin:30px 0 8px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px 16px 8px 8px}
+.t1{bottom:0;width:280px;height:80px;background:linear-gradient(#ff8fa3 0 26%,#b9607c 26%)}
+.t2{bottom:80px;width:210px;height:70px;background:linear-gradient(#fff1d6 0 28%,#e3a86b 28%)}
+.candles{position:absolute;bottom:148px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.candle{width:30px;height:76px;position:relative}
+.candle::after{content:"";position:absolute;bottom:0;left:10px;width:10px;height:48px;border-radius:3px;background:repeating-linear-gradient(45deg,#fff 0 5px,#7fb8ff 5px 10px)}
+.flame{position:absolute;bottom:50px;left:8px;width:14px;height:22px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ffc23d;box-shadow:0 0 18px 5px #ffae3399;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.85,1.12) rotate(5deg)}}
+.candle.out .flame{display:none}
+#final{max-width:440px}
+#final .sign{font:600 34px Caveat,cursive;color:var(--rose);margin-top:14px}
+</style>
+<section class="screen" id="s3" hidden>
+  <h2 id="title">Загадай желание</h2>
+  <p id="hint">И задуй свечи: коснись каждого огонька</p>
+  <div class="cake">
+    <div class="candles">
+      <button class="candle" aria-label="Задуть свечу 1"><span class="flame"></span></button>
+      <button class="candle" aria-label="Задуть свечу 2"><span class="flame"></span></button>
+      <button class="candle" aria-label="Задуть свечу 3"><span class="flame"></span></button>
+      <button class="candle" aria-label="Задуть свечу 4"><span class="flame"></span></button>
+      <button class="candle" aria-label="Задуть свечу 5"><span class="flame"></span></button>
+    </div>
+    <div class="tier t2"></div><div class="tier t1"></div>
+  </div>
+  <div id="final" hidden>
+    <h1>С днем рождения!</h1>
+    <p>Тетя Аня, ты тот свет, вокруг которого собирается вся семья. Будь здорова, счастлива и любима. Пусть желание, которое ты только что загадала, обязательно сбудется.</p>
+    <p class="sign">От Кирилла ✨</p>
+    <button class="btn" id="again">Еще раз</button>
+  </div>
+</section>
+</main>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>{['s1','s2','s3'].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)};
+$('open').onclick=()=>show('s2');
+const stars=[...document.querySelectorAll('button.star')];
+stars.forEach(b=>b.onclick=()=>{
+  b.classList.add('lit');$('msg').textContent=b.dataset.t;
+  if(stars.every(s=>s.classList.contains('lit'))){$('sky').classList.add('done');$('next').hidden=false}
+});
+$('next').onclick=()=>show('s3');
+const candles=[...document.querySelectorAll('.candle')];
+candles.forEach(c=>c.onclick=()=>{
+  c.classList.add('out');
+  if($('final').hidden&&candles.every(x=>x.classList.contains('out'))){
+    $('final').hidden=false;$('title').hidden=$('hint').hidden=true;confetti();
+  }
+});
+$('again').onclick=()=>location.reload();
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=$('fx'),g=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const P=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,v:2+Math.random()*3,a:Math.random()*6,c:['#ffd47a','#ff8fa3','#7fb8ff','#a8e6a1'][Math.random()*4|0]}));
+  let n=0;(function f(){
+    g.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{p.y+=p.v;p.a+=.08;g.fillStyle=g.shadowColor=p.c;g.shadowBlur=12;g.font='20px serif';g.fillText('✦',p.x+Math.sin(p.a)*14,p.y)});
+    if(++n<420)requestAnimationFrame(f);else g.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+</script>
+</body>
+</html>
